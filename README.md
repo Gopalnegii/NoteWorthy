@@ -1,6 +1,8 @@
-# Personal Notes App
+# Personal Notes App (NoteWorthy)
 
 A full-stack Personal Notes web application with JWT HTTP-only cookie authentication, built with **MongoDB**, **Express.js**, **Next.js (App Router)**, and **Tailwind CSS**.
+
+**Live Demo:** [https://note-worthy-kappa.vercel.app](https://note-worthy-kappa.vercel.app)
 
 ## Project Structure
 
@@ -37,8 +39,9 @@ cd frontend
 cp .env.local.example .env.local
 ```
 
-Required variable:
-- `NEXT_PUBLIC_API_URL=http://localhost:5000/api`
+Required variables:
+- `NEXT_PUBLIC_API_URL=/api` (or `http://localhost:5000/api` for direct local API calls)
+- `BACKEND_URL=http://localhost:5000` (used by Next.js rewrites to proxy `/api/*`)
 
 ## 2. Install Dependencies & Run Locally
 
