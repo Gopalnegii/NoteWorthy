@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import PasswordInput from '@/components/PasswordInput';
 import { authApi } from '@/lib/api';
 
 export default function ResetPasswordModal({ isOpen, onClose }) {
@@ -118,9 +119,8 @@ export default function ResetPasswordModal({ isOpen, onClose }) {
             >
               Current Password
             </label>
-            <input
+            <PasswordInput
               id="currentPassword"
-              type="password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               disabled={isSubmitting}
@@ -137,9 +137,8 @@ export default function ResetPasswordModal({ isOpen, onClose }) {
             >
               New Password
             </label>
-            <input
+            <PasswordInput
               id="newPassword"
-              type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               disabled={isSubmitting}
@@ -156,9 +155,8 @@ export default function ResetPasswordModal({ isOpen, onClose }) {
             >
               Confirm New Password
             </label>
-            <input
+            <PasswordInput
               id="confirmNewPassword"
-              type="password"
               value={confirmNewPassword}
               onChange={(e) => setConfirmNewPassword(e.target.value)}
               disabled={isSubmitting}
