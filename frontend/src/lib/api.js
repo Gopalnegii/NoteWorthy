@@ -38,6 +38,8 @@ export const authApi = {
     apiRequest('/auth/logout', { method: 'POST' }),
   me: () =>
     apiRequest('/auth/me', { method: 'GET' }),
+  resetPassword: (payload) =>
+    apiRequest('/auth/reset-password', { method: 'PUT', body: payload }),
 };
 
 export const notesApi = {

@@ -2,7 +2,12 @@
 
 import ThemeToggle from './ThemeToggle';
 
-export default function Navbar({ user, onLogout, isLoggingOut }) {
+export default function Navbar({
+  user,
+  onLogout,
+  isLoggingOut,
+  onOpenResetPassword,
+}) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/80 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-slate-900/80">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
@@ -28,6 +33,16 @@ export default function Navbar({ user, onLogout, isLoggingOut }) {
           )}
 
           <ThemeToggle />
+
+          {onOpenResetPassword && (
+            <button
+              type="button"
+              onClick={onOpenResetPassword}
+              className="rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300"
+            >
+              Reset Password
+            </button>
+          )}
 
           <button
             type="button"

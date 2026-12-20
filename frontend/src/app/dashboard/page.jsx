@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import NoteCard from '@/components/NoteCard';
 import NoteEditor from '@/components/NoteEditor';
 import ConfirmModal from '@/components/ConfirmModal';
+import ResetPasswordModal from '@/components/ResetPasswordModal';
 import { authApi, notesApi } from '@/lib/api';
 
 export default function DashboardPage() {
@@ -18,6 +19,7 @@ export default function DashboardPage() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [noteToDelete, setNoteToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isResetPasswordOpen, setIsResetPasswordOpen] = useState(false);
   const [error, setError] = useState('');
 
   const verifyAndLoad = useCallback(async () => {
@@ -119,7 +121,12 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-violet-50/30 pb-24 transition-colors dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/60">
-      <Navbar user={user} onLogout={handleLogout} isLoggingOut={isLoggingOut} />
+      <Navbar
+        user={user}
+        onLogout={handleLogout}
+        isLoggingOut={isLoggingOut}
+        onOpenResetPassword={() => setIsResetPasswordOpen(true)}
+      />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {error && (
@@ -199,6 +206,11 @@ export default function DashboardPage() {
         isConfirming={isDeleting}
         onConfirm={handleConfirmDelete}
         onCancel={() => setNoteToDelete(null)}
+      />
+
+      <ResetPasswordModal
+        isOpen={isResetPasswordOpen}
+        onClose={() => setIsResetPasswordOpen(false)}
       />
     </div>
   );
